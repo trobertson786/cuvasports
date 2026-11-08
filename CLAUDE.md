@@ -54,7 +54,7 @@ Optional football match fields:
 Optional general fields:
 - `featured`, `tags`, `image`, `competition`, `venue`, `standfirst`
 
-`featured: true` makes an article eligible for the homepage and reports-page lead. If multiple articles are featured, the newest featured article is selected first.
+`featured: true` makes an article eligible for the homepage and reports-page lead. If multiple articles are featured, the newest featured article is selected first. When adding new match reports, set `featured: true` on the newest one so the homepage lead stays current.
 
 ## Cricket Article Format
 
