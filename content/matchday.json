@@ -33,7 +33,26 @@
       "status": "Full Time"
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "competition": "Premier League, Stamford Bridge",
+      "dateLabel": "2 Dec"
+    },
+    {
+      "home": "Tottenham Hotspur",
+      "away": "Fulham",
+      "competition": "Premier League, Tottenham Hotspur Stadium",
+      "dateLabel": "3 Dec"
+    },
+    {
+      "home": "Peterborough United",
+      "away": "Oxford United",
+      "competition": "League One, Weston Homes Stadium",
+      "dateLabel": "5 Dec"
+    }
+  ],
   "ticker": [
     "Spain are world champions - Ferran Torres strikes in extra time as Spain beat ten-man Argentina 1-0 in the World Cup Final at MetLife Stadium",
     "Emiliano Martinez produces a record ten saves in a losing cause as Argentina fall short in the 2026 World Cup Final",
