@@ -35,18 +35,6 @@
   ],
   "fixtures": [
     {
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "competition": "Premier League, Stamford Bridge",
-      "dateLabel": "2 Dec"
-    },
-    {
-      "home": "Tottenham Hotspur",
-      "away": "Fulham",
-      "competition": "Premier League, Tottenham Hotspur Stadium",
-      "dateLabel": "3 Dec"
-    },
-    {
       "home": "Peterborough United",
       "away": "Oxford United",
       "competition": "League One, Weston Homes Stadium",
