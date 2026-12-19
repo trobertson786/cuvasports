@@ -5,7 +5,9 @@ export interface ArticleFrontmatter {
   subcategory?: string;
   standfirst?: string;
   excerpt: string;
-  format?: "Match Report" | "Preview" | "Analysis" | "Column" | "Predictions";
+  format?: "Match Report" | "Preview" | "Analysis" | "Column" | "Predictions" | "Video";
+  /** YouTube video ID. When set, the video replaces the photograph on the lead and the article page. */
+  video?: string;
   image?: string;
   featured?: boolean;
   gameweek?: number;

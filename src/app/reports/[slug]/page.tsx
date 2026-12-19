@@ -9,6 +9,7 @@ import AuthorBio from "@/components/AuthorBio";
 import ArticleGrid from "@/components/ArticleGrid";
 import TranslatedHeading from "@/components/TranslatedHeading";
 import MatchCardImage from "@/components/MatchCardImage";
+import VideoEmbed from "@/components/VideoEmbed";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import Kicker from "@/components/editorial/Kicker";
 import BylineRow from "@/components/editorial/BylineRow";
@@ -235,7 +236,20 @@ export default async function ArticlePage({ params }: PageProps) {
 
               {/* No placeholder box when there is no photograph. The
                   scorecard carries the top of the page instead. */}
-              {article.image ? (
+              {article.video ? (
+                <figure className="mt-8">
+                  <div
+                    className={`border-t-[3px] ${
+                      isCricket ? "border-cuva-cricket" : "border-cuva-football"
+                    }`}
+                  >
+                    <VideoEmbed id={article.video} title={article.title} />
+                  </div>
+                  <figcaption className="mt-3 text-[0.8125rem] text-cuva-ink">
+                    {article.excerpt}
+                  </figcaption>
+                </figure>
+              ) : article.image ? (
                 <figure className="mt-8">
                   <div
                     className={`relative aspect-[16/9] w-full border-t-[3px] ${

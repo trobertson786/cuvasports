@@ -3,6 +3,7 @@ import { Article } from "@/lib/types";
 import { getImageForArticle } from "@/lib/gallery-images";
 import { formatCategoryLabel } from "@/lib/taxonomy";
 import MatchCardImage from "@/components/MatchCardImage";
+import VideoEmbed from "@/components/VideoEmbed";
 
 function getHeroCta(article: Article): string {
   switch (article.format) {
@@ -11,6 +12,7 @@ function getHeroCta(article: Article): string {
     case "Analysis":      return "Read the analysis";
     case "Column":        return "Read William's column";
     case "Predictions":   return "Read the predictions";
+    case "Video":         return "Read the full story";
     default:              return "Read the full report";
   }
 }
@@ -54,7 +56,11 @@ export default function LeadStory({ article }: { article: Article }) {
       {/* No photograph means no image slot at all. A 16:9 branded rectangle at
           full mobile width costs about 240px and conveys nothing; the
           scoreline in its place is real information. */}
-      {imageSrc ? (
+      {article.video ? (
+        <div className="mb-4">
+          <VideoEmbed id={article.video} title={article.title} />
+        </div>
+      ) : imageSrc ? (
         <div className="group relative mb-4 aspect-[16/9] overflow-hidden">
           <MatchCardImage
             src={imageSrc}
