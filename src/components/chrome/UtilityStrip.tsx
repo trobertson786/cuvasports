@@ -27,7 +27,7 @@ export default function UtilityStrip() {
     "target-44 inline-flex min-w-[44px] items-center justify-center font-ui text-xs font-medium text-cuva-link hover:text-cuva-ink hover:underline hover:underline-offset-[3px]";
 
   return (
-    <div className="border-b border-cuva-rule bg-cuva-newsprint">
+    <div className="brand-caps border-b border-cuva-rule bg-cuva-newsprint">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 min-[390px]:px-5 sm:px-6 lg:px-8">
         <p className="font-ui text-xs text-cuva-muted">
           <span className="sm:hidden">{shortDate}</span>

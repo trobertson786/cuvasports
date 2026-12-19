@@ -33,7 +33,7 @@ export default function Masthead() {
           />
           <button
             type="submit"
-            className="font-ui h-11 min-w-[88px] bg-cuva-navy-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-cuva-ink"
+            className="brand-caps font-ui h-11 min-w-[88px] bg-cuva-navy-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-cuva-ink"
           >
             Search
           </button>

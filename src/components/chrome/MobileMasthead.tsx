@@ -127,7 +127,7 @@ export default function MobileMasthead({
           />
           <button
             type="submit"
-            className="font-ui h-11 shrink-0 bg-cuva-navy-800 px-4 text-sm font-semibold text-white"
+            className="brand-caps font-ui h-11 shrink-0 bg-cuva-navy-800 px-4 text-sm font-semibold text-white"
           >
             Search
           </button>

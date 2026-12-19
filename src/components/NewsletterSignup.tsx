@@ -76,11 +76,11 @@ export default function NewsletterSignup({
 
   return (
     <section
-      className={
+      className={`brand-caps ${
         inline
           ? "my-12 border-t-[3px] border-cuva-navy-800 bg-cuva-tint px-4 py-8 min-[390px]:px-5 sm:px-6 lg:px-8"
           : "bg-cuva-tint"
-      }
+      }`}
     >
       <div
         className={

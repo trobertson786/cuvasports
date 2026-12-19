@@ -27,7 +27,7 @@ export default function CredibilityBlock() {
   ];
 
   return (
-    <section className="on-navy bg-cuva-navy-800 text-white">
+    <section className="brand-caps on-navy bg-cuva-navy-800 text-white">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-14 min-[390px]:px-5 sm:px-6 lg:px-8 min-[1000px]:grid-cols-12">
         {/* Words before portrait below 1000px. At full mobile width a 3:4
             portrait is about 570px tall, so leading with it put the whole
@@ -69,7 +69,7 @@ export default function CredibilityBlock() {
               />
             </div>
 
-            <dl className="min-[1000px]:flex min-[1000px]:flex-wrap min-[1000px]:gap-10">
+            <dl className="min-[1000px]:flex min-[1000px]:flex-wrap min-[1000px]:gap-8">
               {[
                 { label: "Reporting since", figure: "1987" },
                 { label: "Years active", figure: String(yearsActive) },

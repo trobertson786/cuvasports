@@ -5,7 +5,7 @@ import { formatCategoryLabel } from "@/lib/taxonomy";
 export default function DeskBriefs({ articles }: { articles: Article[] }) {
   return (
     <section className="col-rule min-[1000px]:pr-6">
-      <h2 className="font-ui mb-4 border-b-2 border-cuva-ink pb-2 text-xs font-bold uppercase tracking-widest text-cuva-ink">
+      <h2 className="brand-caps font-ui mb-4 border-b-2 border-cuva-ink pb-2 text-xs font-bold uppercase tracking-widest text-cuva-ink">
         From the Desk
       </h2>
       <div>

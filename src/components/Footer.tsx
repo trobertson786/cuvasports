@@ -22,7 +22,7 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-cuva-navy-950 text-on-primary">
+    <footer className="brand-caps bg-cuva-navy-950 text-on-primary">
       <div className="mx-auto max-w-7xl px-4 py-10 min-[390px]:px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
 

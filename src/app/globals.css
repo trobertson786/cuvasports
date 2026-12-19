@@ -440,3 +440,36 @@ select:focus-visible {
 .target-44 {
   min-height: 44px;
 }
+
+/* ── Brand caps ──
+   The masthead tagline treatment, taken from the SPORTS wordmark: Inter,
+   semibold, uppercase, tracked. Put on a container and everything inside
+   takes it, except form fields (an email address must stay as typed).
+   Unlayered and last in the file on purpose, so it wins over font-prose,
+   mono-label and figure-mono inside the blocks it is applied to. Colour is
+   left alone. */
+.brand-caps,
+.brand-caps :not(input):not(textarea),
+.byline-row,
+.byline-row .byline-date {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.brand-caps :is(h1, h2, h3, h4) {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.kicker, .bk {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+.brand-caps input,
+.brand-caps textarea {
+  text-transform: none;
+  letter-spacing: normal;
+}
+/* Figures keep tight spacing so the three stats still sit on one row. */
+.brand-caps .figure-mono { letter-spacing: 0.02em; }
+.brand-caps dl dt { letter-spacing: 0.1em; }
