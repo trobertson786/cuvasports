@@ -134,7 +134,7 @@ export default function MobileMasthead({
         </form>
       ) : null}
 
-      <p className="font-prose px-4 pb-3 text-[0.875rem] italic text-cuva-muted min-[390px]:px-5 sm:px-6">
+      <p className="font-ui px-4 pb-3 text-[0.8125rem] font-semibold text-cuva-ink min-[390px]:px-5 sm:px-6">
         Football and cricket journalism, written from the press box.
       </p>
     </div>

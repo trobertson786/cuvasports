@@ -16,7 +16,7 @@ export default function Masthead() {
           <CuvaLogo variant="horizontal" tone="navy" size={64} />
         </Link>
 
-        <p className="font-prose hidden border-l border-cuva-rule pl-6 text-[1.0625rem] italic text-cuva-muted min-[1100px]:block">
+        <p className="font-ui hidden border-l border-cuva-rule pl-6 text-[1rem] font-semibold text-cuva-ink min-[1100px]:block">
           Football and cricket journalism, written from the press box.
         </p>
 
