@@ -473,3 +473,10 @@ select:focus-visible {
 /* Figures keep tight spacing so the three stats still sit on one row. */
 .brand-caps .figure-mono { letter-spacing: 0.02em; }
 .brand-caps dl dt { letter-spacing: 0.1em; }
+/* Opt a line back out of brand caps: normal reading text. */
+.brand-caps .brand-caps-off {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}

@@ -50,7 +50,7 @@ export default function CredibilityBlock() {
           <h2 className="font-heading mt-3 text-balance text-[2rem] font-bold leading-tight text-white min-[430px]:text-[2.125rem] lg:text-[2.5rem]">
             William Powell
           </h2>
-          <p className="font-prose mt-4 text-[1.125rem] leading-[1.6] text-white/85 md:text-[1.1875rem]">
+          <p className="brand-caps-off font-prose mt-4 text-[1.125rem] leading-[1.6] text-white/85 md:text-[1.1875rem]">
             Reports are filed from the press box, not from a desk in front of a
             television. The photographs on this site are his own.
           </p>
