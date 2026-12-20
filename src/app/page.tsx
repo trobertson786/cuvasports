@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { getAllArticles, getFeaturedArticles } from "@/lib/articles";
-import { matchdayResults } from "@/lib/matchday";
 import type { Article } from "@/lib/types";
 import LeadStory from "@/components/LeadStory";
 import DeskBriefs from "@/components/DeskBriefs";
@@ -30,21 +29,26 @@ const websiteJsonLd = {
 };
 
 /**
- * Links a matchday result to the report that covers it, by teams and score.
- * The sport label and the "Read" link are both derived from that match, so
- * neither is asserted where no report exists.
+ * Recent results come straight from the newest scored match reports, so the
+ * module updates itself whenever a report is published and every row has a
+ * real report behind its "Read" link. (It used to read content/matchday.json,
+ * which had to be edited by hand and went stale after the World Cup.)
  */
-function matchReport(
-  result: (typeof matchdayResults)[number],
-  articles: Article[]
-): Article | undefined {
-  return articles.find(
-    (a) =>
-      a.homeTeam === result.home &&
-      a.awayTeam === result.away &&
-      a.homeScore === result.homeScore &&
-      a.awayScore === result.awayScore
-  );
+function resultsFromReports(articles: Article[], count = 4): ResultRow[] {
+  return articles
+    .filter((a) => a.homeTeam && a.awayTeam && a.homeScore != null && a.awayScore != null)
+    .slice(0, count)
+    .map((a) => ({
+      home: a.homeTeam!,
+      away: a.awayTeam!,
+      homeScore: a.homeScore!,
+      awayScore: a.awayScore!,
+      competition: [a.competition ?? a.subcategory, a.venue].filter(Boolean).join(", "),
+      status: "Full Time",
+      sport: a.category,
+      slug: a.slug,
+      date: a.date,
+    }));
 }
 
 function SectionHeader({
@@ -101,10 +105,7 @@ export default function HomePage() {
   const cricket = nonFeatured.filter((a) => a.category === "cricket");
   const groundsArticles = nonFeatured.slice(0, 4);
 
-  const resultRows: ResultRow[] = matchdayResults.map((r) => {
-    const report = matchReport(r, allArticles);
-    return { ...r, sport: report?.category, slug: report?.slug };
-  });
+  const resultRows = resultsFromReports(allArticles);
 
   return (
     <>
