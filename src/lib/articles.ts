@@ -86,3 +86,12 @@ export function getAllSubcategories(category?: string): string[] {
     .filter((s): s is string => !!s);
   return [...new Set(subs)].sort();
 }
+
+/**
+ * An article stripped of its body, for passing to client components that
+ * only render cards. Sending every report's full text to the browser made
+ * /reports and /football well over 1MB and slow to open.
+ */
+export function toCard(article: Article): Article {
+  return { ...article, content: "" };
+}

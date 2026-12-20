@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getAllArticles, getFeaturedArticles } from "@/lib/articles";
+import { getAllArticles, getFeaturedArticles, toCard } from "@/lib/articles";
 import { generatePageMetadata } from "@/lib/metadata";
 import type { Article } from "@/lib/types";
 import ArticleGrid from "@/components/ArticleGrid";
@@ -73,7 +73,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
       {!results && featuredArticle && (
         <>
-          <FeaturedArticleCard article={featuredArticle} />
+          <FeaturedArticleCard article={toCard(featuredArticle)} />
           <div className="my-10" />
         </>
       )}
@@ -105,7 +105,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
           No reports match that search. Try a team, a competition or a venue.
         </p>
       ) : (
-        <ArticleGrid articles={results ?? remaining} />
+        <ArticleGrid articles={(results ?? remaining).map(toCard)} />
       )}
     </div>
   );

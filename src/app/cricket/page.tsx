@@ -1,4 +1,4 @@
-import { getArticlesByCategory, getAllSubcategories } from "@/lib/articles";
+import { getArticlesByCategory, getAllSubcategories, toCard } from "@/lib/articles";
 import { generatePageMetadata } from "@/lib/metadata";
 import MatchReportFilters from "@/components/MatchReportFilters";
 import CategoryFilter from "@/components/CategoryFilter";
@@ -33,7 +33,7 @@ export default function CricketPage() {
         <CategoryFilter />
       </div>
 
-      <MatchReportFilters articles={articles} subcategories={subcategories} formats={formats} />
+      <MatchReportFilters articles={articles.map(toCard)} subcategories={subcategories} formats={formats} />
     </div>
   );
 }
