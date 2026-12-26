@@ -5,6 +5,7 @@ const translations = {
     "nav.football": "Football",
     "nav.cricket": "Cricket",
     "nav.gallery": "Gallery",
+    "nav.shop": "Shop",
     "nav.about": "About",
     "nav.contact": "Contact",
 
@@ -61,6 +62,7 @@ const translations = {
     "nav.football": "فٹ بال",
     "nav.cricket": "کرکٹ",
     "nav.gallery": "گیلری",
+    "nav.shop": "شاپ",
     "nav.about": "ہمارے بارے میں",
     "nav.contact": "رابطہ",
 
