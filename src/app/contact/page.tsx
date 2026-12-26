@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // Web3Forms access keys are public by design (domain-locked + rate-limited, not a secret)
@@ -75,7 +76,7 @@ export default function ContactPage() {
           </div>
 
           {submitted ? (
-            <div className="bg-surface-high rounded-lg p-8 text-center">
+            <div role="status" className="bg-surface-high rounded-lg p-8 text-center">
               <h2 className="font-heading text-2xl font-bold text-on-surface mb-2">
                 Message Sent
               </h2>
@@ -107,8 +108,8 @@ export default function ContactPage() {
                   name="name"
                   type="text"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface focus:outline-none focus:ring-1 focus:ring-primary/50"
-                  style={{ border: '1px solid rgba(183, 200, 225, 0.15)' }}
+                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface"
+                  style={{ border: '1px solid var(--color-cuva-muted)' }}
                 />
               </div>
               <div>
@@ -123,8 +124,8 @@ export default function ContactPage() {
                   name="email"
                   type="email"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface focus:outline-none focus:ring-1 focus:ring-primary/50"
-                  style={{ border: '1px solid rgba(183, 200, 225, 0.15)' }}
+                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface"
+                  style={{ border: '1px solid var(--color-cuva-muted)' }}
                 />
               </div>
               <div>
@@ -137,8 +138,8 @@ export default function ContactPage() {
                 <select
                   id="subject"
                   name="subject"
-                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface focus:outline-none focus:ring-1 focus:ring-primary/50"
-                  style={{ border: '1px solid rgba(183, 200, 225, 0.15)' }}
+                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface"
+                  style={{ border: '1px solid var(--color-cuva-muted)' }}
                 >
                   <option>General Enquiry</option>
                   <option>Press Enquiry</option>
@@ -159,12 +160,19 @@ export default function ContactPage() {
                   name="message"
                   rows={6}
                   required
-                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface focus:outline-none focus:ring-1 focus:ring-primary/50 resize-none"
-                  style={{ border: '1px solid rgba(183, 200, 225, 0.15)' }}
+                  className="w-full px-4 py-2.5 rounded-lg bg-surface-highest text-on-surface resize-none"
+                  style={{ border: '1px solid var(--color-cuva-muted)' }}
                 />
               </div>
+              <p className="font-ui text-sm text-on-surface-muted">
+                We use these details to answer you. Our{" "}
+                <Link href="/privacy" className="text-cuva-link underline underline-offset-2">
+                  privacy page
+                </Link>{" "}
+                explains who handles them and your rights.
+              </p>
               {error && (
-                <p className="text-red-400 text-sm">{error}</p>
+                <p role="alert" className="text-cuva-live text-sm">{error}</p>
               )}
               <button
                 type="submit"

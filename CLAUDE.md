@@ -22,7 +22,7 @@
 - SEO helpers: `src/lib/metadata.ts`, `src/app/sitemap.ts`, `src/app/opengraph-image.tsx`.
 - Deployment: GitHub repo `trobertson786/cuvasports`; push to `main` triggers Vercel.
 - Vercel cron: `vercel.json` calls `/api/update-standings` daily.
-- Validation before publication: run `npm run lint`, run `npm run build`, and review `git diff`.
+- Validation before publication: run `npm run check-articles`, run `npm test`, run `npm run lint`, run `npm run build`, and review `git diff`.
 
 ## Current Frontmatter Schema
 
@@ -55,6 +55,10 @@ Optional general fields:
 - `featured`, `tags`, `image`, `competition`, `venue`, `standfirst`
 
 `featured: true` makes an article eligible for the homepage and reports-page lead. If multiple articles are featured, the newest featured article is selected first. When adding new match reports, set `featured: true` on the newest one so the homepage lead stays current.
+
+`author` is required and never defaults to anyone; each name needs an entry in `src/lib/authors.ts`. Site-wide copy credits the CUVA Sports editorial team.
+
+Live reports use `matchStatus`, `updatedAt`, `statsSource`, `statsStatus` and `statsVerifiedAt`. The workflow is in `docs/PUBLISHING.md` under "Live Reports". Never invent a source or a time.
 
 ## Cricket Article Format
 

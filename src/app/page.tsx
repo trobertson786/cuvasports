@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getAllArticles, getFeaturedArticles } from "@/lib/articles";
+import { resolveMatchState, statusLabel } from "@/lib/match-state";
 import type { Article } from "@/lib/types";
 import LeadStory from "@/components/LeadStory";
 import DeskBriefs from "@/components/DeskBriefs";
@@ -15,7 +16,7 @@ const websiteJsonLd = {
   name: "CUVA Sports",
   url: "https://cuvasports.com",
   description:
-    "Expert football and cricket journalism by William Powell, FWA Life Member and sports writer since 1987.",
+    "Football and cricket journalism from the CUVA Sports editorial team.",
   publisher: {
     "@type": "Organization",
     name: "CUVA Sports",
@@ -37,16 +38,19 @@ const websiteJsonLd = {
 function resultsFromReports(articles: Article[], count = 4): ResultRow[] {
   return articles
     .filter((a) => a.homeTeam && a.awayTeam && a.homeScore != null && a.awayScore != null)
+    // A match still in play has a score but not a result.
+    .map((a) => ({ a, state: resolveMatchState(a) }))
+    .filter(({ state }) => state.phase === "complete")
     // Two writers can cover the same match; list the result once.
-    .filter((a, i, all) => all.findIndex((b) => b.date === a.date && b.homeTeam === a.homeTeam && b.awayTeam === a.awayTeam) === i)
+    .filter(({ a }, i, all) => all.findIndex(({ a: b }) => b.date === a.date && b.homeTeam === a.homeTeam && b.awayTeam === a.awayTeam) === i)
     .slice(0, count)
-    .map((a) => ({
+    .map(({ a, state }) => ({
       home: a.homeTeam!,
       away: a.awayTeam!,
       homeScore: a.homeScore!,
       awayScore: a.awayScore!,
       competition: [a.competition ?? a.subcategory, a.venue].filter(Boolean).join(", "),
-      status: "Full Time",
+      status: statusLabel(state.status ?? "full-time"),
       sport: a.category,
       slug: a.slug,
       date: a.date,
@@ -215,7 +219,7 @@ export default function HomePage() {
                   Across the Grounds
                 </h2>
                 <p className="font-ui mt-1 text-[0.875rem] text-cuva-muted">
-                  All photography by William Powell.
+                  Recent reports from the CUVA Sports editorial team.
                 </p>
               </div>
               <Link

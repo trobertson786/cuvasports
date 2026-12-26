@@ -1,112 +1,102 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 import { getAllArticles, getFeaturedArticles, toCard } from "@/lib/articles";
+import {
+  archiveHref,
+  competitionOptions,
+  filterArticles,
+  hasFilters,
+  paginate,
+  parseFilters,
+  yearOptions,
+} from "@/lib/archive";
 import { generatePageMetadata } from "@/lib/metadata";
-import type { Article } from "@/lib/types";
 import ArticleGrid from "@/components/ArticleGrid";
+import {
+  ArchiveEmpty,
+  ArchiveFilterForm,
+  ArchivePagination,
+  ArchiveSummary,
+} from "@/components/ArchiveControls";
 import FeaturedArticleCard from "@/components/FeaturedArticleCard";
-import SearchBar from "@/components/SearchBar";
-import CategoryFilter from "@/components/CategoryFilter";
 import TranslatedHeading from "@/components/TranslatedHeading";
 
-export const metadata = generatePageMetadata(
-  "Match Reports",
-  "Match reports and analysis from William Powell - football, cricket, and more."
-);
-
 interface PageProps {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-/**
- * Folds case, apostrophes and accents so "lords" finds "Lord's" and
- * "martinez" finds "Martinez". Venue and player names are most of what
- * anyone types into a sports archive, and both are full of punctuation a
- * reader will not reproduce.
- */
-function fold(s: string): string {
-  return s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[‘’']/g, "")
-    .toLowerCase();
-}
-
-/**
- * Same fields SearchBar filters on, so the server-rendered results and the
- * type-ahead dropdown agree with each other.
- */
-function matches(article: Article, q: string): boolean {
-  const needle = fold(q);
-  return (
-    fold(article.title).includes(needle) ||
-    fold(article.category).includes(needle) ||
-    fold(article.subcategory ?? "").includes(needle) ||
-    (article.tags ?? []).some((t) => fold(t).includes(needle)) ||
-    fold(article.excerpt).includes(needle)
-  );
-}
-
-export default async function BlogPage({ searchParams }: PageProps) {
-  const { q } = await searchParams;
-  const query = (q ?? "").trim();
-
+async function loadArchive(searchParams: PageProps["searchParams"]) {
   const articles = getAllArticles();
-  const featured = getFeaturedArticles();
-  const featuredArticle = featured[0] || articles[0];
+  const requested = parseFilters(await searchParams, articles);
+  const filtered = hasFilters(requested);
+
+  // The unfiltered archive leads with the featured report, so it is taken out
+  // of the numbered pages: no report appears twice. A filtered view is a set
+  // of results with no lead above it.
+  const lead = filtered ? undefined : (getFeaturedArticles()[0] ?? articles[0]);
+  const matches = filterArticles(articles, requested);
+  const listed = lead ? matches.filter((a) => a.slug !== lead.slug) : matches;
+  const { page, pageCount, items } = paginate(listed, requested.page);
+
+  return {
+    articles,
+    filters: { ...requested, page },
+    filtered,
+    lead: page === 1 ? lead : undefined,
+    total: matches.length,
+    pageCount,
+    items,
+  };
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const { filters, filtered } = await loadArchive(searchParams);
+  const suffix = filters.page > 1 ? `, page ${filters.page}` : "";
+  return {
+    ...generatePageMetadata(
+      `Match Reports${suffix}`,
+      "Match reports and analysis from the CUVA Sports editorial team: football, cricket and more."
+    ),
+    alternates: { canonical: archiveHref(filters) },
+    // Every filter combination is a rearrangement of the same reports.
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
+export default async function ReportsPage({ searchParams }: PageProps) {
+  const { articles, filters, lead, total, pageCount, items } = await loadArchive(searchParams);
 
   const searchItems = articles.map((a) => ({
     slug: a.slug,
     title: a.title,
     category: a.category,
-    tags: a.tags || [],
+    subcategory: a.subcategory,
+    competition: a.competition,
+    venue: a.venue,
+    author: a.author,
+    tags: a.tags,
     excerpt: a.excerpt,
   }));
-
-  // A search replaces the page rather than decorating it: no featured card
-  // sitting above a set of results, and every match shown.
-  const results = query ? articles.filter((a) => matches(a, query)) : null;
-  const remaining = articles.filter((a) => a.slug !== featuredArticle?.slug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <TranslatedHeading titleKey="blog.title" subtitleKey="blog.subtitle" />
 
-      {!results && featuredArticle && (
-        <>
-          <FeaturedArticleCard article={toCard(featuredArticle)} />
-          <div className="my-10" />
-        </>
-      )}
-
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row">
-        <div className="flex-1">
-          <SearchBar items={searchItems} initialQuery={query} />
-        </div>
-        <CategoryFilter />
-      </div>
-
-      {results ? (
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-          <p className="font-ui text-[0.9375rem] text-cuva-ink" role="status">
-            {results.length} {results.length === 1 ? "report" : "reports"}{" "}
-            matching <strong className="font-semibold">{query}</strong>
-          </p>
-          <Link
-            href="/reports"
-            className="font-ui target-44 inline-flex items-center text-[0.9375rem] text-cuva-link hover:text-cuva-ink hover:underline hover:underline-offset-[3px]"
-          >
-            Clear search
-          </Link>
+      {lead ? (
+        <div className="mb-10">
+          <FeaturedArticleCard article={toCard(lead)} />
         </div>
       ) : null}
 
-      {results && results.length === 0 ? (
-        <p className="font-ui py-8 text-[0.9375rem] text-cuva-muted">
-          No reports match that search. Try a team, a competition or a venue.
-        </p>
-      ) : (
-        <ArticleGrid articles={(results ?? remaining).map(toCard)} />
-      )}
+      <ArchiveFilterForm
+        filters={filters}
+        competitions={competitionOptions(articles, filters.sport)}
+        years={yearOptions(articles)}
+        searchItems={searchItems}
+      />
+      <ArchiveSummary filters={filters} total={total} pageCount={pageCount} />
+
+      {total === 0 ? <ArchiveEmpty /> : <ArticleGrid articles={items.map(toCard)} />}
+      <ArchivePagination filters={filters} pageCount={pageCount} />
     </div>
   );
 }

@@ -130,7 +130,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-4 space-y-2">
               <div className="bg-apex/10 rounded-lg px-4 py-3">
-                <p className="font-ui text-sm font-semibold text-apex">
+                <p className="font-ui text-sm font-semibold text-cuva-gold-ink">
                   FWA Life Member
                 </p>
               </div>
@@ -142,7 +142,7 @@ export default function AboutPage() {
 
           <div className="md:col-span-2 prose-article">
             <h3>William Powell</h3>
-            <p className="font-ui text-sm text-apex font-medium">
+            <p className="font-ui text-sm text-cuva-gold-ink font-medium">
               Senior Editor
             </p>
             <p>
@@ -154,14 +154,9 @@ export default function AboutPage() {
               did, and treats them as the knowledgeable fans they are.
             </p>
 
-            {/* TODO (accreditation review - needs a human decision, do not guess):
-                The paragraph below claims membership of "BSJA, AIPS, BAJ".
-                src/components/ArticleByline.tsx instead claims "NUJ & SJA
-                Accredited". The two sets of bodies conflict and an accreditor
-                may check them against each other. Confirm with William which
-                memberships are current and make all locations agree before this
-                goes live. CredibilityBlock.tsx carries the same BSJA/AIPS/BAJ
-                claim in expanded form and must be updated to match. */}
+            {/* TODO: the BSJA, AIPS and BAJ memberships below, repeated in
+                CredibilityBlock.tsx, have not been checked against the bodies
+                themselves. William to confirm which are current. */}
             <p>
               His career has taken him from non-league grounds on wet Tuesday
               evenings to World Cup finals and Ashes series. Along the way,
@@ -178,7 +173,7 @@ export default function AboutPage() {
           <div className="md:col-span-1" />
           <div className="md:col-span-2 prose-article">
             <h3>Darrion Watson</h3>
-            <p className="font-ui text-sm text-apex font-medium">
+            <p className="font-ui text-sm text-cuva-gold-ink font-medium">
               Junior Football Reporter
             </p>
             <p>

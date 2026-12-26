@@ -3,11 +3,11 @@ import Link from "next/link";
 import { getAuthor } from "@/lib/authors";
 
 interface AuthorBioProps {
-  /** Article frontmatter author. Defaults to the founding contributor. */
+  /** Article frontmatter author. */
   author?: string;
 }
 
-export default function AuthorBio({ author = "William Powell" }: AuthorBioProps) {
+export default function AuthorBio({ author }: AuthorBioProps) {
   const person = getAuthor(author);
 
   // An unrecognised byline gets no biography rather than someone else's.
@@ -39,7 +39,7 @@ export default function AuthorBio({ author = "William Powell" }: AuthorBioProps)
             {person.name}
           </Link>
         </h3>
-        <p className="font-ui text-sm text-apex font-medium mb-2">
+        <p className="font-ui text-sm text-cuva-gold-ink font-medium mb-2">
           {person.role}
         </p>
         <p className="text-sm text-on-surface-muted leading-relaxed">

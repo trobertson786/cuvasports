@@ -12,47 +12,54 @@ function ensureDirectory() {
   }
 }
 
+/** YAML turns an unquoted date or timestamp into a Date. Put it back to text. */
+function plainDates(data: Record<string, unknown>): ArticleFrontmatter {
+  const out = { ...data };
+  for (const key of ["date", "updatedAt", "correctedAt", "statsVerifiedAt"]) {
+    const value = out[key];
+    if (value instanceof Date) {
+      const iso = value.toISOString();
+      out[key] = key === "date" ? iso.slice(0, 10) : iso;
+    }
+  }
+  return out as unknown as ArticleFrontmatter;
+}
+
+function readArticle(filename: string): Article {
+  const file = fs.readFileSync(path.join(articlesDirectory, filename), "utf8");
+  const { data, content } = matter(file);
+  return {
+    ...plainDates(data),
+    slug: filename.replace(/\.mdx$/, ""),
+    content,
+    readingTime: readingTime(content).text,
+  };
+}
+
+// Reports cannot change within a deployment, so production reads them once.
+// Without this every /reports request parsed the whole archive several times.
+let cached: Article[] | undefined;
+
 export function getAllArticles(): Article[] {
+  if (process.env.NODE_ENV !== "production") return loadArticles();
+  cached ??= loadArticles();
+  return [...cached];
+}
+
+function loadArticles(): Article[] {
   ensureDirectory();
-  const files = fs.readdirSync(articlesDirectory).filter((f) => f.endsWith(".mdx"));
-
-  const articles = files.map((filename) => {
-    const slug = filename.replace(/\.mdx$/, "");
-    const filePath = path.join(articlesDirectory, filename);
-    const fileContents = fs.readFileSync(filePath, "utf8");
-    const { data, content } = matter(fileContents);
-    const frontmatter = data as ArticleFrontmatter;
-    const stats = readingTime(content);
-
-    return {
-      ...frontmatter,
-      slug,
-      content,
-      readingTime: stats.text,
-    };
-  });
-
-  return articles.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  return fs
+    .readdirSync(articlesDirectory)
+    .filter((f) => f.endsWith(".mdx"))
+    .map(readArticle)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
 export function getArticleBySlug(slug: string): Article | undefined {
   ensureDirectory();
-  const filePath = path.join(articlesDirectory, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return undefined;
-
-  const fileContents = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(fileContents);
-  const frontmatter = data as ArticleFrontmatter;
-  const stats = readingTime(content);
-
-  return {
-    ...frontmatter,
-    slug,
-    content,
-    readingTime: stats.text,
-  };
+  const filename = `${slug}.mdx`;
+  if (!fs.existsSync(path.join(articlesDirectory, filename))) return undefined;
+  return readArticle(filename);
 }
 
 export function getArticlesByCategory(category: string): Article[] {

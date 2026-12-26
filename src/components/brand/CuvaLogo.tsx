@@ -81,6 +81,7 @@ export default function CuvaLogo({
     return (
       <span
         role="img"
+        dir="ltr"
         aria-label="CUVA Sports"
         className={className}
         style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: size * 0.16 }}
@@ -99,6 +100,7 @@ export default function CuvaLogo({
     return (
       <span
         role="img"
+        dir="ltr"
         aria-label="CUVA Sports"
         className={className}
         style={{ display: "inline-flex", alignItems: "center", gap: size * 0.2 }}
@@ -114,6 +116,7 @@ export default function CuvaLogo({
   return (
     <span
       role="img"
+      dir="ltr"
       aria-label="CUVA Sports"
       className={className}
       style={{ display: "inline-flex", alignItems: "center", gap: size * 0.22 }}

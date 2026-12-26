@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useLanguage } from "@/lib/LanguageContext";
 import CuvaLogo from "@/components/brand/CuvaLogo";
-import FWABadge from "@/components/FWABadge";
 import { TranslationKey } from "@/lib/translations";
 
 const footerLinks: { href: string; labelKey: TranslationKey }[] = [
@@ -13,6 +12,7 @@ const footerLinks: { href: string; labelKey: TranslationKey }[] = [
   { href: "/shop",     labelKey: "nav.shop" },
   { href: "/about",    labelKey: "nav.about" },
   { href: "/contact",  labelKey: "nav.contact" },
+  { href: "/privacy",  labelKey: "nav.privacy" },
 ];
 
 const socialLinks = [
@@ -32,15 +32,14 @@ export default function Footer() {
             <div className="mb-4">
               <CuvaLogo variant="stacked" tone="white" size={48} />
             </div>
-            <p className="text-sm text-on-primary/60 leading-relaxed max-w-xs mb-4">
+            <p className="text-sm text-on-primary/60 leading-relaxed max-w-xs">
               {t("footer.tagline")}
             </p>
-            <FWABadge size="sm" />
           </div>
 
           {/* Navigation */}
           <div>
-            <h4 className="font-ui text-xs font-bold uppercase tracking-widest text-on-primary/40 mb-3">
+            <h4 className="font-ui text-xs font-bold uppercase tracking-widest text-on-primary/65 mb-3">
               {t("footer.navigation")}
             </h4>
             {/* 48px full-width rows with a hairline between, so the boundary
@@ -62,7 +61,7 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <h4 className="font-ui text-xs font-bold uppercase tracking-widest text-on-primary/40 mb-3">
+            <h4 className="font-ui text-xs font-bold uppercase tracking-widest text-on-primary/65 mb-3">
               {t("footer.connect")}
             </h4>
             <div className="flex gap-2 mb-4">
@@ -79,7 +78,7 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <p className="text-sm text-on-primary/50">{t("footer.press")}</p>
+            <p className="text-sm text-on-primary/65">{t("footer.press")}</p>
             {/* On its own line after the press note, so it is a standalone
                 target rather than a link inside a sentence, and takes 44px. */}
             <Link
@@ -96,9 +95,8 @@ export default function Footer() {
         {/* iOS Safari's bottom chrome was sitting over the end of the page.
             env(safe-area-inset-bottom) returns 0 when the toolbar is hidden,
             so it is added to a real 28px rather than used on its own. */}
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-[calc(28px_+_env(safe-area-inset-bottom))] pt-4 text-xs text-on-primary/40 min-[390px]:px-5 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pb-[calc(28px_+_env(safe-area-inset-bottom))] pt-4 text-xs text-on-primary/65 min-[390px]:px-5 sm:flex-row sm:px-6 lg:px-8">
           <span>&copy; {new Date().getFullYear()} {t("footer.copyright")}</span>
-          <span className="font-ui uppercase tracking-wider">Football Writers&apos; Association</span>
         </div>
       </div>
     </footer>

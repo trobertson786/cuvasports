@@ -7,7 +7,7 @@ import TranslatedHeading from "@/components/TranslatedHeading";
 
 export const metadata = generatePageMetadata(
   "Cricket",
-  "Cricket coverage by William Powell — County Championship, Test cricket, and more."
+  "Cricket coverage from the CUVA Sports editorial team: County Championship, Test cricket and more."
 );
 
 export default function CricketPage() {

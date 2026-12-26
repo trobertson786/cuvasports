@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 // Web3Forms access keys are public by design (domain-locked + rate-limited, not a secret)
@@ -153,7 +154,19 @@ export default function NewsletterSignup({
               id={`newsletter-help-${variant}`}
               className="font-ui mt-3 text-[0.8125rem] text-cuva-muted"
             >
-              No advertising and no sharing of your address.
+              By subscribing you agree to receive the CUVA Sports newsletter. To
+              unsubscribe, email{" "}
+              <a
+                href="mailto:cuvasports@gmail.com?subject=Unsubscribe"
+                className="normal-case tracking-normal text-cuva-link underline underline-offset-2"
+              >
+                cuvasports@gmail.com
+              </a>
+              . Read our{" "}
+              <Link href="/privacy" className="text-cuva-link underline underline-offset-2">
+                privacy page
+              </Link>
+              .
             </p>
           </form>
         </div>

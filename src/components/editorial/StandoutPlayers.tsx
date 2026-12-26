@@ -1,8 +1,11 @@
 import type { StandoutPlayer } from "@/lib/article-sections";
+import { bylineName } from "@/lib/authors";
 
 interface StandoutPlayersProps {
   players: StandoutPlayer[];
   author?: string;
+  /** Only true when the report records that its author attended. */
+  atTheGround?: boolean;
   /** "standout players" for a match, "stars of the season" for a review. */
   heading?: string;
 }
@@ -14,7 +17,8 @@ interface StandoutPlayersProps {
  */
 export default function StandoutPlayers({
   players,
-  author = "William Powell",
+  author,
+  atTheGround = false,
   heading,
 }: StandoutPlayersProps) {
   if (!players.length) return null;
@@ -23,7 +27,7 @@ export default function StandoutPlayers({
     <section className="my-10 border-l-[3px] border-cuva-navy-800 bg-cuva-tint px-8 py-7">
       <p className="mono-label">Editorial judgement, not a statistic</p>
       <h2 className="mt-2 font-heading text-[1.625rem] font-bold text-cuva-ink">
-        {heading ?? `${author}'s standout players`}
+        {heading ?? (author ? `${author}'s standout players` : "Standout players")}
       </h2>
 
       <ul className="mt-5">
@@ -37,7 +41,8 @@ export default function StandoutPlayers({
       </ul>
 
       <p className="mt-4 text-[0.8125rem] text-cuva-muted">
-        Selected by {author} at the ground.
+        Selected by {bylineName(author)}
+        {atTheGround ? " at the ground" : ""}.
       </p>
     </section>
   );

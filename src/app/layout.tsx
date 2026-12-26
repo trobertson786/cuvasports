@@ -46,7 +46,7 @@ const notoNastaliq = Noto_Nastaliq_Urdu({
 export const metadata: Metadata = {
   title: "CUVA Sports - Football & Cricket Journalism",
   description:
-    "Expert football and cricket journalism by William Powell, FWA Life Member and sports writer since 1987. Match reports, analysis, and commentary.",
+    "Football and cricket journalism from the CUVA Sports editorial team. Match reports, analysis and commentary.",
   metadataBase: new URL("https://cuvasports.com"),
   icons: {
     // SVG first for browsers that support it, PNG as the universal fallback.
@@ -74,7 +74,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB">
       <body
         className={`${playfair.variable} ${sourceSerif.variable} ${inter.variable} ${notoNastaliq.variable} antialiased`}
       >

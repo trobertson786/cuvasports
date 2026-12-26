@@ -11,7 +11,7 @@ export default function Dateline() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between text-xs font-ui text-ink-mute">
         <span className="hidden sm:block">Football &amp; Cricket Journalism</span>
         <span className="font-medium text-ink">{today} — London Edition</span>
-        <span className="hidden sm:block">FWA Accredited · Est. 1987</span>
+        <span className="hidden sm:block">Independent sports journalism</span>
       </div>
     </div>
   );

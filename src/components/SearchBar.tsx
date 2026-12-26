@@ -1,74 +1,117 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/LanguageContext";
+import { matchesQuery, type SearchFields } from "@/lib/search";
 
-interface SearchItem {
+export interface SearchItem extends SearchFields {
   slug: string;
-  title: string;
-  category: string;
-  tags: string[];
-  excerpt: string;
 }
 
+/**
+ * Keyword search with up to five direct matches underneath. Pressing Enter
+ * or the button submits `q` to the archive.
+ *
+ * Standing alone it brings its own form. Inside the archive's filter form it
+ * is only the field and button, so the keyword and the filters submit
+ * together.
+ */
 export default function SearchBar({
   items,
   initialQuery = "",
+  embedded = false,
 }: {
   items: SearchItem[];
-  /** Seeded from ?q= so the masthead search actually lands somewhere. */
   initialQuery?: string;
+  embedded?: boolean;
 }) {
+  const { t } = useLanguage();
+  const id = useId();
   const [query, setQuery] = useState(initialQuery);
   const [open, setOpen] = useState(false);
-  const { t } = useLanguage();
 
-  const results = useMemo(() => {
-    if (!query.trim()) return [];
-    const q = query.toLowerCase();
-    return items
-      .filter(
-        (item) =>
-          item.title.toLowerCase().includes(q) ||
-          item.category.toLowerCase().includes(q) ||
-          item.tags.some((t) => t.toLowerCase().includes(q)) ||
-          item.excerpt.toLowerCase().includes(q)
-      )
-      .slice(0, 5);
-  }, [query, items]);
+  // Back and forward change the URL without remounting this component.
+  const [lastInitial, setLastInitial] = useState(initialQuery);
+  if (initialQuery !== lastInitial) {
+    setLastInitial(initialQuery);
+    setQuery(initialQuery);
+    setOpen(false);
+  }
 
-  return (
-    <div className="relative">
-      <input
-        type="search"
-        placeholder={t("blog.search")}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setTimeout(() => setOpen(false), 200)}
-        className="font-ui h-11 w-full border border-cuva-rule bg-white px-4 text-base text-cuva-ink placeholder:text-cuva-muted"
-        style={{ border: '1px solid rgba(183, 200, 225, 0.15)' }}
-      />
+  const results = useMemo(
+    () => (query.trim() ? items.filter((i) => matchesQuery(i, query)).slice(0, 5) : []),
+    [query, items]
+  );
+
+  const field = (
+    <div
+      className="relative"
+      onBlur={(e) => {
+        // Stay open while focus moves between the field and its suggestions.
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          e.preventDefault();
+          setOpen(false);
+        }
+      }}
+    >
+      <label htmlFor={id} className="sr-only">
+        {t("archive.searchLabel")}
+      </label>
+      <div className="flex">
+        <input
+          id={id}
+          name="q"
+          type="search"
+          autoComplete="off"
+          placeholder={t("blog.search")}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
+            setOpen(true);
+          }}
+          className="font-ui h-11 min-w-0 flex-1 border border-r-0 border-cuva-muted bg-white px-4 text-base text-cuva-ink placeholder:text-cuva-muted rtl:border-l-0 rtl:border-r"
+        />
+        <button
+          type="submit"
+          onClick={() => setOpen(false)}
+          className="font-ui h-11 shrink-0 bg-cuva-navy-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-cuva-ink"
+        >
+          {t("archive.search")}
+        </button>
+      </div>
       {open && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-1 z-50 border border-cuva-rule bg-white overflow-hidden">
+        <ul className="absolute left-0 right-0 top-full z-40 mt-1 border border-cuva-rule bg-white">
           {results.map((item) => (
-            <Link
-              key={item.slug}
-              href={`/reports/${item.slug}`}
-              className="block px-4 py-3 hover:bg-surface-highest"
-            >
-              <span className="font-ui text-xs font-semibold uppercase text-apex">
-                {item.category}
-              </span>
-              <p className="text-sm font-medium text-on-surface">{item.title}</p>
-            </Link>
+            <li key={item.slug} className="border-b border-cuva-rule last:border-b-0">
+              <Link
+                href={`/reports/${item.slug}`}
+                className="block px-4 py-3 hover:bg-cuva-tint focus-visible:-outline-offset-2"
+              >
+                <span
+                  className={`kicker ${
+                    item.category === "cricket" ? "kicker-cricket" : "kicker-football"
+                  }`}
+                >
+                  {item.category}
+                </span>
+                <span className="block text-sm font-medium text-cuva-ink">{item.title}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
+  );
+
+  return embedded ? (
+    field
+  ) : (
+    <form action="/reports" method="get" role="search">
+      {field}
+    </form>
   );
 }

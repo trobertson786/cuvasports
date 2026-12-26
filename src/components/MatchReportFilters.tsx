@@ -70,7 +70,7 @@ export default function MatchReportFilters({
                 onClick={() => setActiveFormat(fmt)}
                 className={`font-ui text-sm px-3.5 py-1.5 rounded-full font-medium transition-colors ${
                   activeFormat === fmt
-                    ? "bg-apex text-surface"
+                    ? "bg-apex text-cuva-ink"
                     : "bg-surface-high text-on-surface-muted hover:bg-surface-highest hover:text-on-surface"
                 }`}
               >

@@ -46,13 +46,14 @@ export default function CredibilityBlock() {
         </div>
 
         <div className="order-1 min-[1000px]:order-2 min-[1000px]:col-span-5">
-          <p className="mono-label text-cuva-gold">Who writes CUVA Sports</p>
+          <p className="mono-label text-cuva-gold!">Our senior editor</p>
           <h2 className="font-heading mt-3 text-balance text-[2rem] font-bold leading-tight text-white min-[430px]:text-[2.125rem] lg:text-[2.5rem]">
             William Powell
           </h2>
           <p className="brand-caps-off font-prose mt-4 text-[1.125rem] leading-[1.6] text-white/85 md:text-[1.1875rem]">
-            Reports are filed from the press box, not from a desk in front of a
-            television. The photographs on this site are his own.
+            William leads the CUVA Sports editorial team and has been a sports
+            journalist since 1987. Each report on this site carries its own
+            byline.
           </p>
 
           {/* Below 1000px the portrait runs at 132px beside the figures, set as
@@ -99,7 +100,7 @@ export default function CredibilityBlock() {
         </div>
 
         <div className="order-3 min-[1000px]:col-span-4 min-[1000px]:border-l min-[1000px]:border-white/25 min-[1000px]:pl-10">
-          <p className="mono-label text-cuva-gold">Accreditation</p>
+          <p className="mono-label text-cuva-gold!">William&apos;s memberships</p>
           <ul className="mt-4">
             {credentials.map((c) => (
               <li

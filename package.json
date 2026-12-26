@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "new-article": "tsx scripts/new-article.ts",
-    "match-report": "tsx scripts/match-report.ts"
+    "match-report": "tsx scripts/match-report.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check-articles": "tsx scripts/check-articles.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",

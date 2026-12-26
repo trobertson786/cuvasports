@@ -102,7 +102,7 @@ export default async function Image() {
         </div>
 
         <div style={{ fontSize: 20, color: "#8A9BB5", marginTop: 20 }}>
-          William Powell · FWA Life Member since 1987
+          Match reports, analysis and commentary
         </div>
       </div>
     ),

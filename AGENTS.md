@@ -8,7 +8,7 @@
 - Article URLs use `/reports/{slug}`.
 - Article source files live in `content/articles/`.
 - The filename without `.mdx` is the article slug.
-- RSS is generated at `/feed.xml`.
+- There is no RSS feed on `main`.
 - Sitemap is generated at `/sitemap.xml`.
 
 ## Technical Publishing Rules
@@ -19,10 +19,10 @@
 - Article route: `src/app/reports/[slug]/page.tsx`.
 - Article index: `src/app/reports/page.tsx`.
 - Category pages: `src/app/football/page.tsx` and `src/app/cricket/page.tsx`.
-- SEO helpers: `src/lib/metadata.ts`, `src/app/sitemap.ts`, `src/app/feed.xml/route.ts`, `src/app/opengraph-image.tsx`.
+- SEO helpers: `src/lib/metadata.ts`, `src/app/sitemap.ts`, `src/app/opengraph-image.tsx`.
 - Deployment: GitHub repo `trobertson786/cuvasports`; push to `main` triggers Vercel.
 - Vercel cron: `vercel.json` calls `/api/update-standings` daily.
-- Validation before publication: run `npm run lint`, run `npm run build`, and review `git diff`.
+- Validation before publication: run `npm run check-articles`, run `npm test`, run `npm run lint`, run `npm run build`, and review `git diff`.
 
 ## Current Frontmatter Schema
 
@@ -36,7 +36,7 @@ title: "Article Title"
 date: "2026-07-06"
 category: football
 subcategory: Championship
-excerpt: "One-sentence summary shown on cards, search, RSS, and metadata."
+excerpt: "One-sentence summary shown on cards, search and metadata."
 featured: false
 tags:
   - QPR
@@ -55,6 +55,10 @@ Optional general fields:
 - `featured`, `tags`, `image`, `competition`, `venue`, `standfirst`
 
 `featured: true` makes an article eligible for the homepage and reports-page lead. If multiple articles are featured, the newest featured article is selected first.
+
+`author` is required and never defaults to anyone; each name needs an entry in `src/lib/authors.ts`. Site-wide copy credits the CUVA Sports editorial team.
+
+Live reports use `matchStatus`, `updatedAt`, `statsSource`, `statsStatus` and `statsVerifiedAt`. The workflow is in `docs/PUBLISHING.md` under "Live Reports". Never invent a source or a time.
 
 ## Cricket Article Format
 

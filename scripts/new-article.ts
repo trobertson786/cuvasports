@@ -13,6 +13,8 @@ for (let i = 0; i < args.length; i++) {
     flags.category = args[++i];
   } else if (args[i] === "--sub" && args[i + 1]) {
     flags.subcategory = args[++i];
+  } else if (args[i] === "--author" && args[i + 1]) {
+    flags.author = args[++i];
   } else if (!title) {
     title = args[i];
   }
@@ -58,6 +60,12 @@ async function main() {
     subcategory = subcategory || defaultSub;
   }
 
+  const author = flags.author || (await prompt("Author (who wrote it): "));
+  if (!author) {
+    console.error('Author is required, e.g. --author "Darrion Watson".');
+    process.exit(1);
+  }
+
   const slug = title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -80,7 +88,7 @@ subcategory: "${subcategory}"
 excerpt: "Add a brief excerpt here."
 featured: false
 tags: []
-author: "William Powell"
+author: "${author}"
 ---
 
 ## Introduction

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Article } from "@/lib/types";
+import { bylineName } from "@/lib/authors";
 import { useLanguage } from "@/lib/LanguageContext";
 
 interface HeroSectionProps {
@@ -14,7 +15,7 @@ function getHeroCta(article: Article): string {
     case "Match Report": return "Read the match report";
     case "Preview": return "Read the preview";
     case "Analysis": return "Read the analysis";
-    case "Column": return "Read William's column";
+    case "Column": return "Read the column";
     case "Predictions": return "Read the predictions";
     default: return "Read the article";
   }
@@ -72,7 +73,7 @@ export default function HeroSection({ featuredArticle }: HeroSectionProps) {
           {featuredArticle.standfirst || featuredArticle.excerpt}
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm text-silver">
-          <span>{featuredArticle.author ?? "William Powell"}</span>
+          <span>{bylineName(featuredArticle.author)}</span>
           <span className="hidden sm:inline text-on-surface-muted">&middot;</span>
           <time dateTime={featuredArticle.date}>
             {new Date(featuredArticle.date).toLocaleDateString("en-GB", {

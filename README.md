@@ -1,6 +1,6 @@
 # CUVA Sports
 
-Football and cricket journalism by William Powell, FWA Life Member and sports writer since 1987.
+Football and cricket journalism from the CUVA Sports editorial team, led by senior editor William Powell.
 
 Live at **[cuvasports.com](https://cuvasports.com)**. Next.js App Router, TypeScript, Tailwind,
 MDX articles, deployed on Vercel from `main`.

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Article } from "@/lib/types";
+import { bylineName } from "@/lib/authors";
 import { getImageForArticle } from "@/lib/gallery-images";
 import { formatCategoryLabel } from "@/lib/taxonomy";
 import MatchCardImage from "@/components/MatchCardImage";
+import { resolveMatchState } from "@/lib/match-state";
 import LiveBadge from "@/components/LiveBadge";
 import VideoEmbed from "@/components/VideoEmbed";
 
@@ -11,7 +13,7 @@ function getHeroCta(article: Article): string {
     case "Match Report":  return "Read the match report";
     case "Preview":       return "Read the preview";
     case "Analysis":      return "Read the analysis";
-    case "Column":        return "Read William's column";
+    case "Column":        return "Read the column";
     case "Predictions":   return "Read the predictions";
     case "Video":         return "Read the full story";
     default:              return "Read the full report";
@@ -24,7 +26,11 @@ export default function LeadStory({ article }: { article: Article }) {
 
   return (
     <article className="col-rule animate-fade-in-up min-[1000px]:pr-6">
-      {article.live ? <LiveBadge className="mb-4" /> : null}
+      <LiveBadge
+        state={resolveMatchState(article)}
+        updatedAt={article.updatedAt}
+        className="mb-4"
+      />
       <span
         className={`kicker mb-2 block ${
           article.category === "cricket" ? "kicker-cricket" : "kicker-football"
@@ -42,7 +48,7 @@ export default function LeadStory({ article }: { article: Article }) {
       </h1>
 
       <div className="byline-row mb-4">
-        <span className="byline-name">{article.author ?? "William Powell"}</span>
+        <span className="byline-name">{bylineName(article.author)}</span>
         <span className="byline-sep" aria-hidden="true">·</span>
         <time dateTime={article.date} className="byline-date">
           {new Date(article.date).toLocaleDateString("en-GB", {

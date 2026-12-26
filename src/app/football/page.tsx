@@ -7,7 +7,7 @@ import TranslatedHeading from "@/components/TranslatedHeading";
 
 export const metadata = generatePageMetadata(
   "Football",
-  "Football coverage by William Powell — Premier League, EFL, and beyond."
+  "Football coverage from the CUVA Sports editorial team: Premier League, EFL and beyond."
 );
 
 export default function FootballPage() {

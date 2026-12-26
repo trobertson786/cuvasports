@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Article } from "@/lib/types";
 import { formatCategoryLabel } from "@/lib/taxonomy";
+import { bylineName, getAuthor } from "@/lib/authors";
 
 export default function DeskBriefs({ articles }: { articles: Article[] }) {
   return (
@@ -31,7 +32,16 @@ export default function DeskBriefs({ articles }: { articles: Article[] }) {
               <p className="font-prose mb-2 line-clamp-2 text-[0.875rem] leading-[1.5] text-cuva-muted">
                 {article.standfirst || article.excerpt}
               </p>
-              <div className="font-ui flex items-center gap-2 text-[0.6875rem] text-cuva-muted">
+              <div className="font-ui flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.6875rem] text-cuva-muted">
+                <span className="font-semibold text-cuva-ink">
+                  {bylineName(article.author)}
+                  {getAuthor(article.author)?.credential ? (
+                    <span className="fwa-micro">
+                      {getAuthor(article.author)?.credential?.short}
+                    </span>
+                  ) : null}
+                </span>
+                <span aria-hidden="true">·</span>
                 <time dateTime={article.date}>
                   {new Date(article.date).toLocaleDateString("en-GB", {
                     day: "numeric",
@@ -40,7 +50,6 @@ export default function DeskBriefs({ articles }: { articles: Article[] }) {
                 </time>
                 <span>·</span>
                 <span>{article.readingTime}</span>
-                <span className="fwa-micro">FWA</span>
               </div>
             </Link>
           </article>

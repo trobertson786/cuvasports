@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Article } from "@/lib/types";
 import { formatCategoryLabel } from "@/lib/taxonomy";
+import { bylineName } from "@/lib/authors";
 
 /**
  * The card for a report with no photograph.
@@ -40,18 +41,22 @@ export default function TextForwardCard({ article }: { article: Article }) {
             </span>
             <span
               aria-hidden="true"
-              className="figure-mono row-span-3 self-center text-[1.375rem] font-semibold text-cuva-navy-800"
+              className="figure-mono row-span-4 self-center text-[1.375rem] font-semibold text-cuva-navy-800"
             >
               {article.homeScore}-{article.awayScore}
             </span>
           </>
         ) : (
-          <span aria-hidden="true" className="row-span-3" />
+          <span aria-hidden="true" className="row-span-4" />
         )}
 
         <h3 className="font-prose text-[1.125rem] font-semibold leading-[1.3] text-cuva-ink">
           {article.title}
         </h3>
+
+        <span className="font-ui text-xs font-semibold text-cuva-ink">
+          {bylineName(article.author)}
+        </span>
 
         <time
           dateTime={article.date}

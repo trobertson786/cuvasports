@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "CUVA Sports — Football & Cricket Journalism",
     short_name: "CUVA Sports",
     description:
-      "Match reports, analysis and commentary by William Powell, FWA Life Member and sports writer since 1987.",
+      "Match reports, analysis and commentary from the CUVA Sports editorial team.",
     start_url: "/",
     display: "standalone",
     background_color: "#0B1A2B",

@@ -3,6 +3,9 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import Link from "next/link";
 import { getAllArticles, getArticleBySlug } from "@/lib/articles";
+import { authorSchema } from "@/lib/authors";
+import { resolveMatchState, statsStatusLabel } from "@/lib/match-state";
+import { isTimestamp } from "@/lib/uk-time";
 import { generateArticleMetadata } from "@/lib/metadata";
 import { parseArticleSections, timelineSplitIndex } from "@/lib/article-sections";
 import AuthorBio from "@/components/AuthorBio";
@@ -57,7 +60,8 @@ export default async function ArticlePage({ params }: PageProps) {
 
   const sections = parseArticleSections(article.content);
   const isCricket = article.category === "cricket";
-  const author = article.author || "William Powell";
+  const author = article.author?.trim();
+  const matchState = resolveMatchState(article);
 
   const allArticles = getAllArticles();
   const articleTags = new Set(article.tags ?? []);
@@ -81,8 +85,8 @@ export default async function ArticlePage({ params }: PageProps) {
     "@type": "NewsArticle",
     headline: article.title,
     datePublished: article.date,
-    ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
-    author: { "@type": "Person", name: author },
+    ...(isTimestamp(article.updatedAt) ? { dateModified: article.updatedAt } : {}),
+    author: authorSchema(author),
     description: article.excerpt,
     image: article.image
       ? `https://cuvasports.com${article.image}`
@@ -186,7 +190,11 @@ export default async function ArticlePage({ params }: PageProps) {
             }
           >
             <article className="min-w-0 max-w-[720px]">
-              {article.live ? <LiveBadge className="mb-5" /> : null}
+              <LiveBadge
+                state={matchState}
+                updatedAt={article.updatedAt}
+                className="mb-5"
+              />
               <Kicker category={article.category} detail={article.competition} />
 
               {/* 32px at 320, 34px at 430, 44px at 1024. Overhangs the measure
@@ -266,18 +274,19 @@ export default async function ArticlePage({ params }: PageProps) {
                     />
                   </div>
                   <figcaption className="mt-3 text-[0.8125rem] text-cuva-ink">
-                    {article.excerpt}{" "}
-                    {article.photoCredit === false ? null : (
-                      <span className="text-cuva-muted">
-                        Photograph: {article.photoCredit ?? author}
-                      </span>
-                    )}
+                    {article.excerpt}
+                    {article.photoCredit ? (
+                      <span className="text-cuva-muted"> Photograph: {article.photoCredit}</span>
+                    ) : null}
                   </figcaption>
                 </figure>
               ) : null}
 
               <CorrectionsNotice
-                updatedAt={article.updatedAt}
+                // The badge already carries the time when a state is recorded.
+                updatedAt={
+                  matchState.status && !article.updateNote ? undefined : article.updatedAt
+                }
                 updateNote={article.updateNote}
                 correction={article.correction}
                 correctedAt={article.correctedAt}
@@ -348,7 +357,9 @@ export default async function ArticlePage({ params }: PageProps) {
                         away={sections.stats.away}
                         rows={sections.stats.rows}
                         category={article.category}
-                        sourceNote={article.statsSource}
+                        source={article.statsSource}
+                        status={statsStatusLabel(matchState, article.statsStatus)}
+                        verifiedAt={article.statsVerifiedAt}
                       />
                     </div>
                   ) : null}
@@ -363,7 +374,11 @@ export default async function ArticlePage({ params }: PageProps) {
 
                   {sections.standout.length ? (
                     <div id="standout-players" className="scroll-mt-8">
-                      <StandoutPlayers players={sections.standout} author={author} />
+                      <StandoutPlayers
+                        players={sections.standout}
+                        author={author}
+                        atTheGround={article.fromTheGround}
+                      />
                     </div>
                   ) : null}
 

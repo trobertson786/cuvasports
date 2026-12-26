@@ -1,4 +1,5 @@
 import type { StatRow } from "@/lib/article-sections";
+import { formatUkDateTime } from "@/lib/uk-time";
 
 interface MatchStatsTableProps {
   home: string;
@@ -6,24 +7,30 @@ interface MatchStatsTableProps {
   rows: StatRow[];
   category?: string;
   /**
-   * Where the figures came from. Any figure not counted in William's
-   * notebook has to be attributable, which is the whole point of the row.
+   * Who supplied the figures, from frontmatter `statsSource`. When it is
+   * missing the table says so. It must never fall back to a claim about how
+   * the figures were gathered.
    */
-  sourceNote?: string;
+  source?: string;
+  /** In play or final, from `statsStatusLabel`. */
+  status: string;
+  /** ISO timestamp of the last check against the source. */
+  verifiedAt?: string;
 }
-
-const DEFAULT_SOURCE =
-  "Possession, shots, passing and fouls: official match data issued in the press box. Expected goals: third party provider, as published. Saves counted at the ground and verified against the team sheet.";
 
 export default function MatchStatsTable({
   home,
   away,
   rows,
   category = "football",
-  sourceNote = DEFAULT_SOURCE,
+  source,
+  status,
+  verifiedAt,
 }: MatchStatsTableProps) {
   const sectionColour =
     category === "cricket" ? "text-cuva-cricket" : "text-cuva-football";
+
+  const verified = formatUkDateTime(verifiedAt);
 
   return (
     <section className="my-10">
@@ -35,8 +42,7 @@ export default function MatchStatsTable({
       <div className="overflow-x-auto">
         <table className="mt-5 w-full border-collapse text-left">
           <caption className="mb-3 text-left text-[0.8125rem] text-cuva-muted">
-            {home} and {away} compared. Figures recorded in the press box and
-            checked against the official post-match team sheet.
+            {home} and {away} compared.
           </caption>
           <thead>
             <tr className="border-b border-cuva-rule">
@@ -83,10 +89,20 @@ export default function MatchStatsTable({
         </table>
       </div>
 
-      <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-4">
-        <span className="mono-label pt-0.5">Source</span>
-        <p className="text-xs leading-relaxed text-cuva-muted">{sourceNote}</p>
-      </div>
+      <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-xs leading-relaxed text-cuva-muted">
+        <dt className="mono-label pt-0.5">Source</dt>
+        <dd>{source?.trim() || "Not recorded for this report"}</dd>
+        <dt className="mono-label pt-0.5">Status</dt>
+        <dd>{status}</dd>
+        {verified ? (
+          <>
+            <dt className="mono-label pt-0.5">Last verified</dt>
+            <dd>
+              <time dateTime={verifiedAt}>{verified}</time>
+            </dd>
+          </>
+        ) : null}
+      </dl>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import type { MatchStatus, StatsStatus } from "./match-state";
+
 export interface ArticleFrontmatter {
   title: string;
   date: string;
@@ -9,10 +11,15 @@ export interface ArticleFrontmatter {
   /** YouTube video ID. When set, the video replaces the photograph on the lead and the article page. */
   video?: string;
   image?: string;
-  /** Photographer, when it is not the author. `false` prints no credit (photographer unknown). */
+  /** Photographer. Never assumed to be the author: missing or `false` prints no credit. */
   photoCredit?: string | false;
   featured?: boolean;
-  /** Match still in progress: shows the green "Live - updating" badge. Remove at full time. */
+  /**
+   * The state of the match, see src/lib/match-state.ts for every value.
+   * Takes precedence over `live`.
+   */
+  matchStatus?: MatchStatus;
+  /** Older flag, still honoured: `live: true` means `matchStatus: live`. */
   live?: boolean;
   gameweek?: number;
   tags?: string[];
@@ -35,14 +42,19 @@ export interface ArticleFrontmatter {
   provenance?: string;
   /** Shows the "Reported from the ground" flag in the byline row. */
   fromTheGround?: boolean;
-  /** ISO timestamp of a substantive update, plus what changed. */
+  /** ISO timestamp, with offset, of the last update, plus what changed. */
   updatedAt?: string;
   updateNote?: string;
   /** A published correction, shown on the report it affects. */
   correction?: string;
   correctedAt?: string;
-  /** Overrides the default source-attribution note under the stats table. */
+  /** Who supplied the figures in the stats table. Never assumed when absent. */
   statsSource?: string;
+  /** Whether those figures are still moving or are the final ones. */
+  statsStatus?: StatsStatus;
+  /** ISO timestamp, with offset, of the last check against the source. */
+  statsVerifiedAt?: string;
+
 }
 
 export interface Article extends ArticleFrontmatter {

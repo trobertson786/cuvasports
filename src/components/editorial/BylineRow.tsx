@@ -1,3 +1,5 @@
+import { bylineName } from "@/lib/authors";
+
 interface BylineRowProps {
   author?: string;
   date: string;
@@ -22,7 +24,7 @@ function formatDate(iso: string): string {
  * on an independent title the byline is most of what the reader is trusting.
  */
 export default function BylineRow({
-  author = "William Powell",
+  author,
   date,
   readingTime,
   fromTheGround = false,
@@ -41,7 +43,7 @@ export default function BylineRow({
         bracketed ? "border-y border-cuva-rule py-3" : ""
       } ${className}`}
     >
-      <span className="byline-name">{author}</span>
+      <span className="byline-name">{bylineName(author)}</span>
       {sep}
       <time className="byline-date" dateTime={date}>
         {formatDate(date)}

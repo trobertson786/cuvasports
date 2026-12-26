@@ -2,6 +2,9 @@ import Link from "next/link";
 import { Article } from "@/lib/types";
 import { getImageForArticle } from "@/lib/gallery-images";
 import { formatCategoryLabel } from "@/lib/taxonomy";
+import { bylineName } from "@/lib/authors";
+import { resolveMatchState } from "@/lib/match-state";
+import LiveBadge from "@/components/LiveBadge";
 import FWABadge from "@/components/FWABadge";
 import MatchCardImage from "@/components/MatchCardImage";
 
@@ -21,8 +24,13 @@ export default function FeaturedArticleCard({ article }: { article: Article }) {
           />
         </div>
         <div className="p-8 lg:p-10 flex flex-col justify-center">
+          <LiveBadge
+            state={resolveMatchState(article)}
+            updatedAt={article.updatedAt}
+            className="mb-4"
+          />
           <div className="flex items-center gap-3 mb-4">
-            <span className="font-ui text-xs font-semibold uppercase tracking-wider text-apex bg-apex/10 px-3 py-1 rounded-full">
+            <span className="font-ui text-xs font-semibold uppercase tracking-wider text-cuva-gold-ink bg-apex/10 px-3 py-1 rounded-full">
               {formatCategoryLabel(article.category, article.subcategory)}
             </span>
           </div>
@@ -35,8 +43,8 @@ export default function FeaturedArticleCard({ article }: { article: Article }) {
             {article.standfirst || article.excerpt}
           </p>
           <div className="flex flex-wrap items-center gap-4 text-sm text-on-surface-muted mb-6">
-            <span>{article.author ?? "William Powell"}</span>
-            <FWABadge size="sm" />
+            <span>{bylineName(article.author)}</span>
+            <FWABadge author={article.author} size="sm" />
             <span>&middot;</span>
             <time dateTime={article.date}>
               {new Date(article.date).toLocaleDateString("en-GB", {

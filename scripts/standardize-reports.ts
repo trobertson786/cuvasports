@@ -359,7 +359,7 @@ function extractTeamsFromExcerpt(excerpt: string): {
   if (vMatch) {
     // Clean up team names - remove stadium/venue prefixes
     let homeRaw = vMatch[1].trim();
-    let awayRaw = vMatch[2].trim();
+    const awayRaw = vMatch[2].trim();
 
     // Remove venue info that might be prepended
     // The venue is between the dash and team name
@@ -1048,7 +1048,7 @@ function processFile(filename: string): {
     image,
     featured: data.featured || false,
     tags: newTags,
-    author: data.author || "William Powell",
+    author: data.author || "[AUTHOR TO CONFIRM]",
     homeTeam: homeName,
     awayTeam: awayName,
     homeScore,
@@ -1087,7 +1087,7 @@ function processFile(filename: string): {
     `image: "${image}"`,
     `featured: ${data.featured || false}`,
     `tags: ${tagsJson}`,
-    `author: "${data.author || "William Powell"}"`,
+    `author: "${data.author || "[AUTHOR TO CONFIRM]"}"`,
     `homeTeam: "${homeName}"`,
     `awayTeam: "${awayName}"`,
     `homeScore: ${homeScore}`,

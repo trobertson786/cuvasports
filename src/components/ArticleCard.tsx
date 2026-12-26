@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Article } from "@/lib/types";
 import { getImageForArticle } from "@/lib/gallery-images";
 import { formatCategoryLabel } from "@/lib/taxonomy";
+import { bylineName, getAuthor } from "@/lib/authors";
 import MatchCardImage from "@/components/MatchCardImage";
 import TextForwardCard from "@/components/TextForwardCard";
 
 export default function ArticleCard({ article }: { article: Article }) {
+  const credential = getAuthor(article.author)?.credential;
   const imageSrc = getImageForArticle(article.slug, article.category, article.image);
 
   // A report with no photograph degrades to a text-forward row rather than a
@@ -42,7 +44,11 @@ export default function ArticleCard({ article }: { article: Article }) {
           <h3 className="font-prose text-[1.0625rem] font-semibold leading-[1.3] text-cuva-ink transition-colors group-hover:text-cuva-link">
             {article.title}
           </h3>
-          <div className="font-ui mt-2 flex items-center justify-between text-[0.6875rem] text-cuva-muted">
+          <p className="font-ui mt-2 text-xs font-semibold text-cuva-ink">
+            {bylineName(article.author)}
+            {credential ? <span className="fwa-micro">{credential.short}</span> : null}
+          </p>
+          <div className="font-ui mt-1 flex items-center justify-between text-[0.6875rem] text-cuva-muted">
             <time dateTime={article.date} className="figure-mono uppercase">
               {new Date(article.date).toLocaleDateString("en-GB", {
                 day: "numeric",
@@ -50,10 +56,7 @@ export default function ArticleCard({ article }: { article: Article }) {
                 year: "numeric",
               })}
             </time>
-            <span className="flex items-center gap-1">
-              <span>{article.readingTime}</span>
-              <span className="fwa-micro">FWA</span>
-            </span>
+            <span>{article.readingTime}</span>
           </div>
         </div>
       </Link>

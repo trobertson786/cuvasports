@@ -2,13 +2,13 @@ import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
 
-const homeTeam = process.argv[2];
-const awayTeam = process.argv[3];
-const score = process.argv[4];
+const args = process.argv.slice(2);
+const authorFlag = args.indexOf("--author");
+const author = authorFlag >= 0 ? args.splice(authorFlag, 2)[1] : undefined;
+const [homeTeam, awayTeam, score] = args;
 
-if (!homeTeam || !awayTeam || !score) {
-  console.error('Usage: npx tsx scripts/match-report.ts "QPR" "Leicester" "2-1"');
-  console.error("       npm run match-report -- QPR Leicester 2-1");
+if (!homeTeam || !awayTeam || !score || !author) {
+  console.error('Usage: npm run match-report -- "QPR" "Leicester" "2-1" --author "Darrion Watson"');
   process.exit(1);
 }
 
@@ -50,7 +50,7 @@ const teamSubcategory: Record<string, string> = {
   sunderland_ch: "Championship",
 };
 
-const subcategoryFlag = process.argv[5];
+const subcategoryFlag = args[3];
 const subcategory =
   subcategoryFlag ||
   teamSubcategory[homeTeam.toLowerCase()] ||
@@ -85,11 +85,15 @@ awayTeam: "${awayTeam}"
 homeScore: ${homeScore}
 awayScore: ${awayScore}
 competition: "${subcategory}"
+matchStatus: full-time
+updatedAt: "${new Date().toISOString().slice(0, 16)}:00Z"
+statsSource: "[SOURCE OF THE STATISTICS]"
+statsStatus: final
 venue: "[VENUE]"
 excerpt: "${homeTeam} ${homeScore}-${awayScore} ${awayTeam} — match report from [VENUE]."
 featured: false
 tags: ["${homeTeam}", "${awayTeam}", "${subcategory}", "Match Report"]
-author: "William Powell"
+author: "${author}"
 ---
 
 ## Match Details

@@ -328,7 +328,7 @@ subcategory: "${subcategory}"
 excerpt: "${excerpt}"
 featured: false
 tags: ${JSON.stringify(tags)}
-author: "William Powell"
+author: "[AUTHOR TO CONFIRM]"
 ---
 
 ${body}

@@ -1,5 +1,7 @@
 import { Metadata } from "next";
 import { Article } from "./types";
+import { bylineName } from "./authors";
+import { isTimestamp } from "./uk-time";
 
 const siteUrl = "https://cuvasports.com";
 const siteName = "CUVA Sports";
@@ -17,7 +19,8 @@ export function generateArticleMetadata(article: Article): Metadata {
       description: article.excerpt,
       type: "article",
       publishedTime: article.date,
-      authors: [article.author || "William Powell"],
+      ...(isTimestamp(article.updatedAt) ? { modifiedTime: article.updatedAt } : {}),
+      authors: [bylineName(article.author)],
       images: [{ url: ogImage, width: 1200, height: 630 }],
       siteName,
     },
