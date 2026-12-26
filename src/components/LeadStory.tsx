@@ -3,6 +3,7 @@ import { Article } from "@/lib/types";
 import { getImageForArticle } from "@/lib/gallery-images";
 import { formatCategoryLabel } from "@/lib/taxonomy";
 import MatchCardImage from "@/components/MatchCardImage";
+import LiveBadge from "@/components/LiveBadge";
 import VideoEmbed from "@/components/VideoEmbed";
 
 function getHeroCta(article: Article): string {
@@ -23,6 +24,7 @@ export default function LeadStory({ article }: { article: Article }) {
 
   return (
     <article className="col-rule animate-fade-in-up min-[1000px]:pr-6">
+      {article.live ? <LiveBadge className="mb-4" /> : null}
       <span
         className={`kicker mb-2 block ${
           article.category === "cricket" ? "kicker-cricket" : "kicker-football"

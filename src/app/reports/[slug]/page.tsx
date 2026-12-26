@@ -9,6 +9,7 @@ import AuthorBio from "@/components/AuthorBio";
 import ArticleGrid from "@/components/ArticleGrid";
 import TranslatedHeading from "@/components/TranslatedHeading";
 import MatchCardImage from "@/components/MatchCardImage";
+import LiveBadge from "@/components/LiveBadge";
 import VideoEmbed from "@/components/VideoEmbed";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import Kicker from "@/components/editorial/Kicker";
@@ -185,6 +186,7 @@ export default async function ArticlePage({ params }: PageProps) {
             }
           >
             <article className="min-w-0 max-w-[720px]">
+              {article.live ? <LiveBadge className="mb-5" /> : null}
               <Kicker category={article.category} detail={article.competition} />
 
               {/* 32px at 320, 34px at 430, 44px at 1024. Overhangs the measure

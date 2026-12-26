@@ -10,6 +10,8 @@ export interface ArticleFrontmatter {
   video?: string;
   image?: string;
   featured?: boolean;
+  /** Match still in progress: shows the green "Live - updating" badge. Remove at full time. */
+  live?: boolean;
   gameweek?: number;
   tags?: string[];
   author?: string;
