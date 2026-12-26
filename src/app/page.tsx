@@ -37,6 +37,8 @@ const websiteJsonLd = {
 function resultsFromReports(articles: Article[], count = 4): ResultRow[] {
   return articles
     .filter((a) => a.homeTeam && a.awayTeam && a.homeScore != null && a.awayScore != null)
+    // Two writers can cover the same match; list the result once.
+    .filter((a, i, all) => all.findIndex((b) => b.date === a.date && b.homeTeam === a.homeTeam && b.awayTeam === a.awayTeam) === i)
     .slice(0, count)
     .map((a) => ({
       home: a.homeTeam!,

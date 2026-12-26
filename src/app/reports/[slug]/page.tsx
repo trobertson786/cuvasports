@@ -267,7 +267,11 @@ export default async function ArticlePage({ params }: PageProps) {
                   </div>
                   <figcaption className="mt-3 text-[0.8125rem] text-cuva-ink">
                     {article.excerpt}{" "}
-                    <span className="text-cuva-muted">Photograph: {author}</span>
+                    {article.photoCredit === false ? null : (
+                      <span className="text-cuva-muted">
+                        Photograph: {article.photoCredit ?? author}
+                      </span>
+                    )}
                   </figcaption>
                 </figure>
               ) : null}

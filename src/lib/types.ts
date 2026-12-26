@@ -9,6 +9,8 @@ export interface ArticleFrontmatter {
   /** YouTube video ID. When set, the video replaces the photograph on the lead and the article page. */
   video?: string;
   image?: string;
+  /** Photographer, when it is not the author. `false` prints no credit (photographer unknown). */
+  photoCredit?: string | false;
   featured?: boolean;
   /** Match still in progress: shows the green "Live - updating" badge. Remove at full time. */
   live?: boolean;
