@@ -79,12 +79,20 @@ export default function AboutPage() {
         <p>
           CUVA Sports exists to give its writers the freedom to cover the
           stories they care about, in their own voice, without editorial
-          interference. Every article is written by our own journalists -
-          no aggregation, no AI-generated content, no filler. Just honest
-          sports journalism shaped by decades of experience. CUVA Sports is
+          interference. CUVA Sports is
           actively growing its contributor network of UK football and
           cricket writers, and building toward syndication partnerships
           that put independent match coverage in front of more readers.
+        </p>
+
+        <p>
+          Our match reports are based on original reporting by our named
+          journalists, principally William Powell. We use AI tools to help
+          edit, format and prepare articles for publication, including match
+          timelines and summaries. Where AI has played a larger part in
+          writing an article, we say so on that article. We value human
+          journalism and are committed to keeping it at the heart of CUVA
+          Sports.
         </p>
 
         <h2>Get in Touch</h2>
