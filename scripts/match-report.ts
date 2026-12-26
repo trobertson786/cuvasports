@@ -8,7 +8,7 @@ const author = authorFlag >= 0 ? args.splice(authorFlag, 2)[1] : undefined;
 const [homeTeam, awayTeam, score] = args;
 
 if (!homeTeam || !awayTeam || !score || !author) {
-  console.error('Usage: npm run match-report -- "QPR" "Leicester" "2-1" --author "Darrion Watson"');
+  console.error('Usage: npm run match-report -- "QPR" "Leicester" "2-1" --author "William Powell"');
   process.exit(1);
 }
 

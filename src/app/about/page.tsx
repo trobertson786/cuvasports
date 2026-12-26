@@ -11,9 +11,6 @@ export const metadata = generatePageMetadata(
 
 export default function AboutPage() {
   const latestArticle = getAllArticles()[0];
-  // Journalists section is driven entirely by src/lib/authors.ts, in the
-  // order defined there (William as senior editor first, Darrion second),
-  // so this page and the per-article author bio cannot drift apart.
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -98,11 +95,9 @@ export default function AboutPage() {
         </p>
       </div>
 
-      {/* Journalists: William (senior editor) first, Darrion (junior) second,
-          in the order defined in src/lib/authors.ts. */}
       <section className="border-t border-surface-high pt-12">
         <h2 className="font-heading text-2xl font-bold text-on-surface mb-8">
-          Journalists
+          Journalist
         </h2>
 
         {/* William Powell */}
@@ -164,23 +159,6 @@ export default function AboutPage() {
               Writers&apos; Association, and is also a Full Member and
               Archivist of the Cricket Media Club, formerly the Cricket
               Writers&apos; Club, since 1989. Member of BSJA, AIPS, BAJ.
-            </p>
-          </div>
-        </div>
-
-        {/* Darrion Watson */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-12 pt-12 border-t border-surface-high">
-          <div className="md:col-span-1" />
-          <div className="md:col-span-2 prose-article">
-            <h3>Darrion Watson</h3>
-            <p className="font-ui text-sm text-cuva-gold-ink font-medium">
-              Junior Football Reporter
-            </p>
-            <p>
-              Darrion Watson is a football reporter contributing match
-              reports to CUVA Sports, working under William Powell&apos;s
-              editorial guidance as he builds his experience covering the
-              English game.
             </p>
           </div>
         </div>

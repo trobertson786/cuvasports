@@ -36,20 +36,6 @@ const authors: Author[] = [
     credential: { short: "FWA", full: "FWA Life Member" },
   },
   {
-    // TODO (before publication): placeholder copy written by the site build,
-    // not by or about Darrion. Theo and William to replace `role` and `bio`
-    // with wording Darrion approves, and add a headshot at
-    // /public/images/darrion-watson.jpg, before this goes live. Deliberately
-    // contains no employer, qualification or accrediting body, since none has
-    // been confirmed and an accreditor may check any claim made here. `role`
-    // deliberately positions him as junior to William per Theo's instruction
-    // (2026-08-07) that the site should read as a senior/junior newsroom
-    // structure, not two equal correspondents.
-    name: "Darrion Watson",
-    role: "Junior Football Reporter",
-    bio: "Darrion Watson is a football reporter contributing match reports to CUVA Sports, working under William Powell's editorial guidance as he builds his experience covering the English game.",
-  },
-  {
     // Wording taken from the About page. No journalism credential is claimed.
     name: "Theo Robertson",
     role: "Head of CUVA Sports & Production",

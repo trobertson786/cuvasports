@@ -62,7 +62,7 @@ async function main() {
 
   const author = flags.author || (await prompt("Author (who wrote it): "));
   if (!author) {
-    console.error('Author is required, e.g. --author "Darrion Watson".');
+    console.error('Author is required, e.g. --author "William Powell".');
     process.exit(1);
   }
 
